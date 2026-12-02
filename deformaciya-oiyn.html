@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Викторина: Деформация түрлері</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:linear-gradient(160deg,#0f2a43,#134e4a);color:#fff;font:18px/1.4 system-ui,sans-serif}
+  main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:20px 16px;text-align:center}
+  [hidden]{display:none!important}
+  h1{font-size:32px;margin:40px 0 8px}
+  .word{font-size:clamp(40px,11vw,110px);color:#fbbf24}
+  button{font:inherit;font-weight:700;border:0;border-radius:12px;cursor:pointer;color:#fff}
+  .go{background:#f59e0b;color:#1c1917;padding:14px 36px;margin-top:8px}
+  .bar{display:flex;justify-content:space-between;font-weight:700}
+  .time{height:10px;background:#ffffff30;border-radius:5px;margin:12px 0;overflow:hidden}
+  .time div{height:100%;background:#fbbf24}
+  #q{background:#fff;color:#1c2430;border-radius:16px;padding:28px 18px;font-size:22px;font-weight:700;margin:0 0 16px}
+  #opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  #opts button{min-height:110px;padding:14px;box-shadow:0 5px 0 #0006;overflow-wrap:anywhere}
+  #opts button:nth-child(1){background:#1d4ed8}
+  #opts button:nth-child(2){background:#0f766e}
+  #opts button:nth-child(3){background:#b45309}
+  #opts button:nth-child(4){background:#7e22ce}
+  #opts button:disabled{cursor:default;filter:brightness(.45) saturate(.6)}
+  #opts button.ok{background:#16a34a;filter:none;outline:4px solid #fff}
+  #opts button.no{background:#dc2626;filter:none}
+  #msg{min-height:28px;font-weight:700;margin:16px 0 0}
+  #review{text-align:left;padding-left:22px}
+  #review li{background:#ffffff1a;border-radius:10px;padding:10px;margin-bottom:8px}
+  @media(max-width:480px){#opts{grid-template-columns:1fr}#opts button{min-height:64px}}
+  @media(min-width:1000px) and (min-height:650px){body{font-size:26px}main{max-width:1200px}#q{font-size:40px}#opts button{min-height:150px;font-size:34px}}
+  #bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;opacity:.5}
+  #bg svg{position:absolute}
+  .spring{width:min(11vw,130px)}
+  .s1{left:1vw;top:6vh;animation:stretch 4s ease-in-out infinite;transform-origin:top}
+  .s2{right:1vw;top:36vh;transform:rotate(14deg)}
+  .band{width:min(24vw,280px)}
+  .b1{right:3vw;top:5vh;animation:pull 5s ease-in-out infinite}
+  .b2{left:22vw;bottom:2vh;rotate:-8deg}
+  .clay{width:min(22vw,250px)}
+  .c1{left:1vw;bottom:1vh;animation:squash 4.5s ease-in-out infinite;transform-origin:bottom}
+  .c2{right:8vw;bottom:1vh}
+  @keyframes stretch{50%{transform:scaleY(1.25)}}
+  @keyframes pull{50%{transform:scale(1.15,.85)}}
+  @keyframes squash{50%{transform:scale(1.12,.82)}}
+  @media(prefers-reduced-motion:reduce){#bg svg{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true">
+<svg class="spring s1" viewBox="0 0 120 320"><path d="M60 4 L60.0 44.0 L73.9 44.8 L86.5 44.3 L96.4 42.7 L102.8 40.3 L105.0 37.5 L102.8 34.7 L96.4 32.3 L86.5 30.7 L73.9 30.2 L60.0 31.0 L46.1 33.2 L33.5 36.7 L23.6 41.3 L17.2 46.7 L15.0 52.5 L17.2 58.3 L23.6 63.7 L33.5 68.3 L46.1 71.8 L60.0 74.0 L73.9 74.8 L86.5 74.3 L96.4 72.7 L102.8 70.3 L105.0 67.5 L102.8 64.7 L96.4 62.3 L86.5 60.7 L73.9 60.2 L60.0 61.0 L46.1 63.2 L33.5 66.7 L23.6 71.3 L17.2 76.7 L15.0 82.5 L17.2 88.3 L23.6 93.7 L33.5 98.3 L46.1 101.8 L60.0 104.0 L73.9 104.8 L86.5 104.3 L96.4 102.7 L102.8 100.3 L105.0 97.5 L102.8 94.7 L96.4 92.3 L86.5 90.7 L73.9 90.2 L60.0 91.0 L46.1 93.2 L33.5 96.7 L23.6 101.3 L17.2 106.7 L15.0 112.5 L17.2 118.3 L23.6 123.7 L33.5 128.3 L46.1 131.8 L60.0 134.0 L73.9 134.8 L86.5 134.3 L96.4 132.7 L102.8 130.3 L105.0 127.5 L102.8 124.7 L96.4 122.3 L86.5 120.7 L73.9 120.2 L60.0 121.0 L46.1 123.2 L33.5 126.7 L23.6 131.3 L17.2 136.7 L15.0 142.5 L17.2 148.3 L23.6 153.7 L33.5 158.3 L46.1 161.8 L60.0 164.0 L73.9 164.8 L86.5 164.3 L96.4 162.7 L102.8 160.3 L105.0 157.5 L102.8 154.7 L96.4 152.3 L86.5 150.7 L73.9 150.2 L60.0 151.0 L46.1 153.2 L33.5 156.7 L23.6 161.3 L17.2 166.7 L15.0 172.5 L17.2 178.3 L23.6 183.7 L33.5 188.3 L46.1 191.8 L60.0 194.0 L73.9 194.8 L86.5 194.3 L96.4 192.7 L102.8 190.3 L105.0 187.5 L102.8 184.7 L96.4 182.3 L86.5 180.7 L73.9 180.2 L60.0 181.0 L46.1 183.2 L33.5 186.7 L23.6 191.3 L17.2 196.7 L15.0 202.5 L17.2 208.3 L23.6 213.7 L33.5 218.3 L46.1 221.8 L60.0 224.0 L73.9 224.8 L86.5 224.3 L96.4 222.7 L102.8 220.3 L105.0 217.5 L102.8 214.7 L96.4 212.3 L86.5 210.7 L73.9 210.2 L60.0 211.0 L46.1 213.2 L33.5 216.7 L23.6 221.3 L17.2 226.7 L15.0 232.5 L17.2 238.3 L23.6 243.7 L33.5 248.3 L46.1 251.8 L60.0 254.0 L73.9 254.8 L86.5 254.3 L96.4 252.7 L102.8 250.3 L105.0 247.5 L102.8 244.7 L96.4 242.3 L86.5 240.7 L73.9 240.2 L60.0 241.0 L46.1 243.2 L33.5 246.7 L23.6 251.3 L17.2 256.7 L15.0 262.5 L17.2 268.3 L23.6 273.7 L33.5 278.3 L46.1 281.8 L60.0 284.0 L60 316" fill="none" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg class="spring s2" viewBox="0 0 120 320"><path d="M60 4 L60.0 44.0 L73.9 44.8 L86.5 44.3 L96.4 42.7 L102.8 40.3 L105.0 37.5 L102.8 34.7 L96.4 32.3 L86.5 30.7 L73.9 30.2 L60.0 31.0 L46.1 33.2 L33.5 36.7 L23.6 41.3 L17.2 46.7 L15.0 52.5 L17.2 58.3 L23.6 63.7 L33.5 68.3 L46.1 71.8 L60.0 74.0 L73.9 74.8 L86.5 74.3 L96.4 72.7 L102.8 70.3 L105.0 67.5 L102.8 64.7 L96.4 62.3 L86.5 60.7 L73.9 60.2 L60.0 61.0 L46.1 63.2 L33.5 66.7 L23.6 71.3 L17.2 76.7 L15.0 82.5 L17.2 88.3 L23.6 93.7 L33.5 98.3 L46.1 101.8 L60.0 104.0 L73.9 104.8 L86.5 104.3 L96.4 102.7 L102.8 100.3 L105.0 97.5 L102.8 94.7 L96.4 92.3 L86.5 90.7 L73.9 90.2 L60.0 91.0 L46.1 93.2 L33.5 96.7 L23.6 101.3 L17.2 106.7 L15.0 112.5 L17.2 118.3 L23.6 123.7 L33.5 128.3 L46.1 131.8 L60.0 134.0 L73.9 134.8 L86.5 134.3 L96.4 132.7 L102.8 130.3 L105.0 127.5 L102.8 124.7 L96.4 122.3 L86.5 120.7 L73.9 120.2 L60.0 121.0 L46.1 123.2 L33.5 126.7 L23.6 131.3 L17.2 136.7 L15.0 142.5 L17.2 148.3 L23.6 153.7 L33.5 158.3 L46.1 161.8 L60.0 164.0 L73.9 164.8 L86.5 164.3 L96.4 162.7 L102.8 160.3 L105.0 157.5 L102.8 154.7 L96.4 152.3 L86.5 150.7 L73.9 150.2 L60.0 151.0 L46.1 153.2 L33.5 156.7 L23.6 161.3 L17.2 166.7 L15.0 172.5 L17.2 178.3 L23.6 183.7 L33.5 188.3 L46.1 191.8 L60.0 194.0 L73.9 194.8 L86.5 194.3 L96.4 192.7 L102.8 190.3 L105.0 187.5 L102.8 184.7 L96.4 182.3 L86.5 180.7 L73.9 180.2 L60.0 181.0 L46.1 183.2 L33.5 186.7 L23.6 191.3 L17.2 196.7 L15.0 202.5 L17.2 208.3 L23.6 213.7 L33.5 218.3 L46.1 221.8 L60.0 224.0 L73.9 224.8 L86.5 224.3 L96.4 222.7 L102.8 220.3 L105.0 217.5 L102.8 214.7 L96.4 212.3 L86.5 210.7 L73.9 210.2 L60.0 211.0 L46.1 213.2 L33.5 216.7 L23.6 221.3 L17.2 226.7 L15.0 232.5 L17.2 238.3 L23.6 243.7 L33.5 248.3 L46.1 251.8 L60.0 254.0 L73.9 254.8 L86.5 254.3 L96.4 252.7 L102.8 250.3 L105.0 247.5 L102.8 244.7 L96.4 242.3 L86.5 240.7 L73.9 240.2 L60.0 241.0 L46.1 243.2 L33.5 246.7 L23.6 251.3 L17.2 256.7 L15.0 262.5 L17.2 268.3 L23.6 273.7 L33.5 278.3 L46.1 281.8 L60.0 284.0 L60 316" fill="none" stroke="#cbd5e1" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<svg class="band b1" viewBox="0 0 240 120" fill="none" stroke-linecap="round">
+  <path d="M20 60C45 5 90 48 120 48S195 5 220 60C195 115 150 72 120 72S45 115 20 60Z" stroke="#fb7185" stroke-width="11"/>
+</svg>
+<svg class="band b2" viewBox="0 0 240 120" fill="none">
+  <ellipse cx="120" cy="60" rx="108" ry="30" stroke="#4ade80" stroke-width="10"/>
+</svg>
+<svg class="clay c1" viewBox="0 0 220 180">
+  <path d="M30 120C5 85 35 45 75 52C85 15 150 15 160 55C205 55 225 115 185 143C150 175 60 172 30 120Z" fill="#f97316"/>
+  <ellipse cx="112" cy="92" rx="30" ry="18" fill="#c2410c"/>
+  <path d="M55 100q8-25 30-32" fill="none" stroke="#fdba74" stroke-width="8" stroke-linecap="round"/>
+</svg>
+<svg class="clay c2" viewBox="0 0 220 180">
+  <path d="M25 110C20 60 80 70 100 40C130 5 195 40 180 85C215 125 160 165 115 148C80 175 30 155 25 110Z" fill="#38bdf8"/>
+  <circle cx="75" cy="115" r="13" fill="#0284c7"/><circle cx="135" cy="85" r="17" fill="#0284c7"/>
+</svg>
+</div>
+<main>
+<section id="start">
+  <h1 class="word">Деформация</h1>
+  <p>7 сұрақ. Әр сұраққа 20 секунд. Неғұрлым тез жауап берсең, ұпай соғұрлым көп.</p>
+  <button class="go" id="begin">Бастау</button>
+</section>
+<section id="game" hidden>
+  <div class="bar"><span id="num"></span><span id="streak"></span><span id="score"></span></div>
+  <div class="time"><div id="fill"></div></div>
+  <p id="q"></p>
+  <div id="opts"></div>
+  <p id="msg" aria-live="polite"></p>
+  <button class="go" id="next" hidden>Келесі</button>
+</section>
+<section id="end" hidden>
+  <h1 id="title"></h1>
+  <p id="total"></p>
+  <ol id="review"></ol>
+  <button class="go" id="again">Қайта ойнау</button>
+</section>
+</main>
+<script>
+const DATA = [["Күш әсері тоқтағаннан кейін дене бастапқы пішініне толық келетін деформация қалай аталады?", ["пластикалық", "серпімді", "қалдық", "қайтымсыз"], 1], ["Қайсысы пластикалық деформацияға мысал болады?", ["ермексаздан пішін жасау", "серіппені сәл созу", "резеңке допты сығу", "сызғышты сәл ию"], 0], ["Жүк ілінген арқан қандай деформацияға ұшырайды?", ["сығылу", "бұралу", "созылу", "ығысу"], 2], ["Үйдің іргетасы қандай деформацияға ұшырайды?", ["созылу", "иілу", "бұралу", "сығылу"], 3], ["Үстінде адам тұрған көпір тақтайында қандай деформация пайда болады?", ["бұралу", "иілу", "созылу", "ығысу"], 1], ["Бұрағышпен бұранданы бұрағанда бұрағыштың өзегі қандай деформацияға ұшырайды?", ["бұралу", "сығылу", "созылу", "иілу"], 0], ["Қайшымен қағаз қиғанда қандай деформация байқалады?", ["созылу", "бұралу", "ығысу", "иілу"], 2]];
+const LIMIT = 20000;
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let list, i, score, correct, streak, deadline, timer, log;
+
+function start() {
+  list = shuffle(DATA); i = score = correct = streak = 0; log = [];
+  $('start').hidden = $('end').hidden = true; $('game').hidden = false;
+  show();
+}
+function show() {
+  const [q, options, a] = list[i];
+  $('q').textContent = q;
+  $('num').textContent = `${i + 1} / ${list.length}`;
+  $('score').textContent = `Ұпай: ${score}`;
+  $('streak').textContent = streak > 1 ? `🔥 ${streak}` : '';
+  $('msg').textContent = ''; $('next').hidden = true; $('opts').replaceChildren();
+  for (const text of shuffle(options)) {
+    const b = document.createElement('button');
+    b.textContent = text; b.dataset.right = text === options[a];
+    b.onclick = () => answer(b);
+    $('opts').append(b);
+  }
+  deadline = Date.now() + LIMIT;
+  $('fill').style.width = '100%';
+  timer = setInterval(() => {
+    const left = Math.max(0, deadline - Date.now());
+    $('fill').style.width = `${left / LIMIT * 100}%`;
+    if (!left) answer(null);
+  }, 100);
+}
+function answer(btn) {
+  clearInterval(timer);
+  const left = Math.max(0, deadline - Date.now());
+  const good = left > 0 && btn?.dataset.right === 'true';
+  for (const b of $('opts').children) {
+    b.disabled = true;
+    if (b.dataset.right === 'true') b.className = 'ok';
+  }
+  if (btn && !good && btn.dataset.right !== 'true') btn.className = 'no';
+  if (good) {
+    correct++; streak++;
+    const gain = 500 + Math.round(500 * left / LIMIT) + (streak - 1) * 100;
+    score += gain; $('msg').textContent = `Дұрыс! +${gain}`;
+  } else {
+    streak = 0; $('msg').textContent = left > 0 ? 'Қате' : 'Уақыт бітті';
+  }
+  $('score').textContent = `Ұпай: ${score}`;
+  $('streak').textContent = streak > 1 ? `🔥 ${streak}` : '';
+  const [q, options, a] = list[i];
+  log.push({ q, right: options[a], good });
+  $('next').textContent = i === list.length - 1 ? 'Нәтижені көру' : 'Келесі';
+  $('next').hidden = false;
+}
+function finish() {
+  $('game').hidden = true; $('end').hidden = false;
+  $('title').textContent = correct >= 6 ? 'Тамаша!' : correct >= 4 ? 'Жақсы!' : 'Тағы байқап көр!';
+  $('total').textContent = `Дұрыс жауап: ${correct} / ${list.length}. Ұпай: ${score}`;
+  $('review').replaceChildren(...log.map(r => {
+    const li = document.createElement('li');
+    li.textContent = `${r.good ? '✅' : '❌'} ${r.q} Дұрыс жауап: ${r.right}.`;
+    return li;
+  }));
+}
+$('begin').onclick = $('again').onclick = start;
+$('next').onclick = () => { if (++i < list.length) show(); else finish(); };
+</script>
+</body>
+</html>
